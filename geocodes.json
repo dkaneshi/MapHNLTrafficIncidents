@@ -1,12 +1,12 @@
 {
- "105 H1e Fwy|Pearl City": {
+ "111 H1w Fwy|Pearl City": {
   "ll": [
    21.4001231,
    -157.969428
   ],
   "approx": true
  },
- "111 H1w Fwy|Pearl City": {
+ "111 H1W FWY|Pearl City": {
   "ll": [
    21.4001231,
    -157.969428
@@ -24,6 +24,20 @@
   "ll": [
    21.2903353,
    -157.840305
+  ],
+  "approx": true
+ },
+ "1549 S King St|Mccully": {
+  "ll": [
+   21.2971115,
+   -157.8366239
+  ],
+  "approx": false
+ },
+ "167 H1e Fwy|Airport": {
+  "ll": [
+   21.3211445,
+   -157.9184436
   ],
   "approx": true
  },
@@ -90,13 +104,6 @@
   ],
   "approx": true
  },
- "2117 BINGHAM ST|Mccully": {
-  "ll": [
-   21.2970689,
-   -157.8270889
-  ],
-  "approx": false
- },
  "2125 Lanihuli Dr|Manoa": {
   "ll": [
    21.3045296,
@@ -118,21 +125,7 @@
   ],
   "approx": false
  },
- "223 E Moanalua Fwy|Moanalua V": {
-  "ll": [
-   21.3690406,
-   -157.9110574
-  ],
-  "approx": true
- },
  "23 H2n Fwy|Pearl City": {
-  "ll": [
-   21.4001231,
-   -157.969428
-  ],
-  "approx": true
- },
- "23 H2N FWY|Pearl City": {
   "ll": [
    21.4001231,
    -157.969428
@@ -150,6 +143,27 @@
   "ll": [
    21.3093848,
    -157.8118169
+  ],
+  "approx": true
+ },
+ "2404 N School St|Kalihi": {
+  "ll": [
+   21.3417786,
+   -157.8750198
+  ],
+  "approx": false
+ },
+ "2432 Date St|Mccully": {
+  "ll": [
+   21.288435,
+   -157.824425
+  ],
+  "approx": false
+ },
+ "26 H2s Fwy|Waipio": {
+  "ll": [
+   21.4172766,
+   -157.9986759
   ],
   "approx": true
  },
@@ -173,20 +187,6 @@
    -157.802133
   ],
   "approx": true
- },
- "305 W Moanalua Fwy|Moanalua V": {
-  "ll": [
-   21.3690406,
-   -157.9110574
-  ],
-  "approx": true
- },
- "3116 Moreell Dr|Maloelap": {
-  "ll": [
-   21.3417849,
-   -157.9190961
-  ],
-  "approx": false
  },
  "3345 Kiwila St|Kaimuki": {
   "ll": [
@@ -230,13 +230,6 @@
   ],
   "approx": true
  },
- "430 Lewers St|Waikiki": {
-  "ll": [
-   21.2824894,
-   -157.8281232
-  ],
-  "approx": false
- },
  "4360 Kahala Ave|Kahala": {
   "ll": [
    21.2604878,
@@ -257,27 +250,6 @@
    -158.0913182
   ],
   "approx": false
- },
- "4460 Kapolei Pkwy|Kapolei": {
-  "ll": [
-   21.3357983,
-   -158.0529732
-  ],
-  "approx": true
- },
- "450756 Hilinai St|Kaneohe": {
-  "ll": [
-   21.4101405,
-   -157.7929757
-  ],
-  "approx": true
- },
- "451269 LIKELIKE HWY|Kaneohe": {
-  "ll": [
-   21.3772881,
-   -157.8149652
-  ],
-  "approx": true
  },
  "4600 Kapolei Pkwy|Kapolei": {
   "ll": [
@@ -300,24 +272,17 @@
   ],
   "approx": false
  },
+ "500 N Nimitz Hwy|Kalihi": {
+  "ll": [
+   21.3066257,
+   -157.8633218
+  ],
+  "approx": true
+ },
  "5199 Pali Hwy|Nuuanu": {
   "ll": [
    21.3119025,
    -157.8578737
-  ],
-  "approx": true
- },
- "52 H1e Fwy|Ewa Beach": {
-  "ll": [
-   21.315603,
-   -158.008804
-  ],
-  "approx": true
- },
- "52 H1E FWY|Ewa Beach": {
-  "ll": [
-   21.315603,
-   -158.008804
   ],
   "approx": true
  },
@@ -332,6 +297,13 @@
   "ll": [
    21.3446904,
    -157.8815343
+  ],
+  "approx": false
+ },
+ "553 Kaulani Way|Kailua": {
+  "ll": [
+   21.4009945,
+   -157.7498763
   ],
   "approx": false
  },
@@ -370,20 +342,6 @@
   ],
   "approx": false
  },
- "73 H1e Fwy|Waipahu": {
-  "ll": [
-   21.3848275,
-   -158.0115976
-  ],
-  "approx": true
- },
- "785 Hoomaemae St|Pearl City": {
-  "ll": [
-   21.4029289,
-   -157.9629863
-  ],
-  "approx": false
- },
  "801 S Beretania St|Honolulu": {
   "ll": [
    21.3040131,
@@ -402,6 +360,13 @@
   "ll": [
    21.2979804,
    -157.8448378
+  ],
+  "approx": false
+ },
+ "848 Ala Lilikoi St|Salt Lake": {
+  "ll": [
+   21.3456066,
+   -157.9136096
   ],
   "approx": false
  },
@@ -432,6 +397,13 @@
    -158.0752493
   ],
   "approx": false
+ },
+ "910927 Laaulu St|Ewa Beach": {
+  "ll": [
+   21.340229,
+   -158.0276212
+  ],
+  "approx": true
  },
  "911101 Keaunui Dr|Ewa Beach": {
   "ll": [
@@ -489,34 +461,6 @@
   ],
   "approx": false
  },
- "940608 Kunia Rd|Kunia": {
-  "ll": [
-   21.4654186,
-   -158.0549978
-  ],
-  "approx": true
- },
- "941 Ala Lilikoi St|Salt Lake": {
-  "ll": [
-   21.3471277,
-   -157.9122883
-  ],
-  "approx": false
- },
- "95 Kaneohe Bay Dr|Kailua": {
-  "ll": [
-   21.426374,
-   -157.753028
-  ],
-  "approx": false
- },
- "951860 Meheula Pkwy|Mililani": {
-  "ll": [
-   21.4753784,
-   -157.9980876
-  ],
-  "approx": true
- },
  "956 California Ave|Wahiawa": {
   "ll": [
    21.4982314,
@@ -531,6 +475,13 @@
   ],
   "approx": true
  },
+ "980774 Kaonohi St|Aiea": {
+  "ll": [
+   21.3935091,
+   -157.9360078
+  ],
+  "approx": true
+ },
  "981005 Moanalua Rd|Aiea": {
   "ll": [
    21.3850924,
@@ -538,12 +489,12 @@
   ],
   "approx": false
  },
- "981214 Kaahumanu St|Pearl City": {
+ "993 Kam Hwy|Pearl City": {
   "ll": [
-   21.387588,
-   -157.9544551
+   21.3978807,
+   -157.9828653
   ],
-  "approx": false
+  "approx": true
  },
  "AAWA DR / FORT WEAVER RD|Ewa Beach": {
   "ll": [
@@ -566,10 +517,17 @@
   ],
   "approx": true
  },
- "California Ave / N Kam Hwy|Wahiawa": {
+ "Alahao Pl / Sand Island Acc Rd|Kalihi": {
   "ll": [
-   21.4927939,
-   -158.0405628
+   21.3290646,
+   -157.8885346
+  ],
+  "approx": true
+ },
+ "Auiki St / Mokauea St|Kalihi": {
+  "ll": [
+   21.3216188,
+   -157.8871474
   ],
   "approx": true
  },
@@ -577,13 +535,6 @@
   "ll": [
    21.2768151,
    -157.8124364
-  ],
-  "approx": true
- },
- "Castle St / Campbell Ave|Kapahulu": {
-  "ll": [
-   21.2767841,
-   -157.8132244
   ],
   "approx": true
  },
@@ -601,13 +552,6 @@
   ],
   "approx": true
  },
- "Farrington Hwy / Makakilo Dr|Kapolei": {
-  "ll": [
-   21.3408828,
-   -158.0768309
-  ],
-  "approx": true
- },
  "FARRINGTON HWY / WAIOMEA ST|Kapolei": {
   "ll": [
    21.3438999,
@@ -615,10 +559,17 @@
   ],
   "approx": true
  },
- "H1w Exit20c Palama|Nuuanu": {
+ "Fort St Mall / S Nimitz Hwy|Downtown": {
   "ll": [
-   21.334354,
-   -157.846057
+   21.3102775,
+   -157.8606812
+  ],
+  "approx": true
+ },
+ "H1e Exit22 Kinau|Honolulu": {
+  "ll": [
+   21.304547,
+   -157.855676
   ],
   "approx": true
  },
@@ -657,17 +608,17 @@
   ],
   "approx": true
  },
- "H3W PEARL CITY OFF|Aiea": {
-  "ll": [
-   21.3822222,
-   -157.9336111
-  ],
-  "approx": true
- },
  "Hakimo Rd / Farrington Hwy|Nanakuli": {
   "ll": [
    21.3968716,
    -158.1635281
+  ],
+  "approx": true
+ },
+ "Kalaeloa Blvd / Kapolei Pkwy|Kapolei": {
+  "ll": [
+   21.328921,
+   -158.0915405
   ],
   "approx": true
  },
@@ -682,20 +633,6 @@
   "ll": [
    21.3752638,
    -157.7807699
-  ],
-  "approx": true
- },
- "Kalanianaole Hwy / Keolu Dr|Waimanalo": {
-  "ll": [
-   21.3805772,
-   -157.7565982
-  ],
-  "approx": true
- },
- "KALIHI ST / DILLINGHAM BLVD|Kalihi": {
-  "ll": [
-   21.3271085,
-   -157.8794668
   ],
   "approx": true
  },
@@ -755,13 +692,6 @@
   ],
   "approx": true
  },
- "Kipou St / Hulahe St|Waipahu": {
-  "ll": [
-   21.3848285,
-   -158.0286429
-  ],
-  "approx": true
- },
  "Kuala St / Moanalua Rd|Pearl City": {
   "ll": [
    21.4023713,
@@ -794,13 +724,6 @@
   "ll": [
    21.340299,
    -157.867374
-  ],
-  "approx": true
- },
- "Likelike Hwy / Kula Kolea Dr|Kalihi": {
-  "ll": [
-   21.3772881,
-   -157.8149652
   ],
   "approx": true
  },
@@ -853,10 +776,38 @@
   ],
   "approx": true
  },
- "Mokulele Pl / Mokulele Dr|Kaneohe": {
+ "Mokulua Dr / Kaelepulu Dr|Kailua": {
   "ll": [
-   21.4049705,
-   -157.7894326
+   21.393174,
+   -157.7170048
+  ],
+  "approx": true
+ },
+ "Monsarrat Ave / Leahi Ave|Waikiki": {
+  "ll": [
+   21.2689738,
+   -157.8139402
+  ],
+  "approx": true
+ },
+ "MONSARRAT AVE / LEAHI AVE|Waikiki": {
+  "ll": [
+   21.2689738,
+   -157.8139402
+  ],
+  "approx": true
+ },
+ "N Nimitz Hwy / Puuloa Rd|Airport": {
+  "ll": [
+   21.3199991,
+   -157.8773722
+  ],
+  "approx": true
+ },
+ "N School St / Nuuanu Ave|Nuuanu": {
+  "ll": [
+   21.316658,
+   -157.8556106
   ],
   "approx": true
  },
@@ -867,6 +818,13 @@
   ],
   "approx": true
  },
+ "Pali Hwy / Jack Ln|Nuuanu": {
+  "ll": [
+   21.3312656,
+   -157.8437608
+  ],
+  "approx": true
+ },
  "Pali Hwy / Kam Hwy|Kailua": {
   "ll": [
    21.3746708,
@@ -874,10 +832,10 @@
   ],
   "approx": true
  },
- "Pali Hwy / Wood St|Nuuanu": {
+ "Papailoa Rd / Kam Hwy|Haleiwa": {
   "ll": [
-   21.3391793,
-   -157.8355509
+   21.6138891,
+   -158.090073
   ],
   "approx": true
  },
@@ -902,6 +860,13 @@
   ],
   "approx": true
  },
+ "S Beretania St / Piikoi St|Honolulu": {
+  "ll": [
+   21.3010225,
+   -157.841451
+  ],
+  "approx": true
+ },
  "S Kalaheo Ave / Kailua Rd|Kailua": {
   "ll": [
    21.3965971,
@@ -920,13 +885,6 @@
   "ll": [
    21.3005316,
    -157.846334
-  ],
-  "approx": true
- },
- "S Vineyard Blvd / Nuuanu Ave|Downtown": {
-  "ll": [
-   21.3140549,
-   -157.8576504
   ],
   "approx": true
  },
