@@ -8,6 +8,8 @@ const UA = { 'User-Agent': 'MapHNLTrafficIncidents (https://github.com/dkaneshi/
 
 const old = JSON.parse(await readFile(OUT, 'utf8').catch(() => '{}'));
 const res = await fetch(FEED);
+// Feed outages are temporary; the next scheduled run retries, so don't fail the job.
+if (res.status >= 500) { console.log('feed HTTP ' + res.status + ', skipping this run'); process.exit(0); }
 if (!res.ok) throw new Error('feed HTTP ' + res.status);
 const rows = await res.json();
 
