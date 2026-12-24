@@ -4,6 +4,11 @@ const OAHU = '-158.30,21.75,-157.60,21.25'; // Nominatim viewbox: left,top,right
 
 export const keyOf = r => (r.address || '') + '|' + (r.area || '');
 
+// Is the incident from the past `hours` hours (0 = any time)? Feed times are Hawaii time, whatever the visitor's zone.
+// An unreadable time counts as recent, so the incident isn't silently hidden.
+export const within = (r, hours, now = Date.now()) =>
+  !hours || !(Date.parse(`${r.date} ${r.time} UTC`) + 10 * 3600e3 < now - hours * 3600e3); // Hawaii is UTC-10 all year
+
 // "590560 Pupukea Rd" -> "59-560 Pupukea Rd" (Hawaii hyphenated house numbers); "Kam Hwy" -> "Kamehameha Hwy".
 export function normalize(addr) {
   return addr.replace(/^(\d{2})(\d{4})\b/, (_, a, b) => `${a}-${+b}`).replace(/\bKam Hwy\b/i, 'Kamehameha Hwy');

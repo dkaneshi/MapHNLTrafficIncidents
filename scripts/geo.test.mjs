@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalize, keyOf, geocode } from '../geo.js';
+import { normalize, keyOf, within, geocode } from '../geo.js';
 
 test('normalize Hawaii addresses', () => {
   assert.equal(normalize('590560 Pupukea Rd'), '59-560 Pupukea Rd');
@@ -10,6 +10,18 @@ test('normalize Hawaii addresses', () => {
 
 test('keyOf handles missing fields', () => {
   assert.equal(keyOf({ address: 'A St' }), 'A St|');
+});
+
+test('within reads feed times as Hawaii time', () => {
+  const now = Date.parse('2026-12-24T10:30:00Z'); // 12:30 AM in Hawaii
+  const r = { date: '12/23/2026', time: '11:45:00 PM' };
+  assert.equal(within(r, 1, now), true);
+  assert.equal(within({ ...r, time: '11:15:00 PM' }, 1, now), false);
+  assert.equal(within({ ...r, time: '04:45:00 PM' }, 8, now), true);
+  assert.equal(within({ ...r, time: '04:15:00 PM' }, 8, now), false);
+  assert.equal(within({ date: '12/24/2026', time: '12:05:00 AM' }, 1, now), true);
+  assert.equal(within({ ...r, time: '04:15:00 PM' }, 0, now), true);
+  assert.equal(within({}, 1, now), true);
 });
 
 test('geocode searches near the area and flags road-only matches', async () => {

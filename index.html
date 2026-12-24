@@ -17,6 +17,7 @@
   .key { display: flex; align-items: center; gap: 6px; cursor: pointer; }
   .key input { margin: 0; }
   .bulk { margin-bottom: 4px; color: #444; }
+  .bulk select { font: inherit; }
   .bulk button { font: inherit; padding: 1px 8px; cursor: pointer; }
   .key .n { margin-left: auto; padding-left: 8px; color: #666; font-variant-numeric: tabular-nums; }
   .cluster { width: 26px; height: 26px; border-radius: 50%; background: #333; color: #fff; font-weight: 600;
@@ -28,10 +29,11 @@
 <body>
 <div id="map" role="region" aria-label="Map of Oahu traffic incidents"></div>
 <div id="panel"><h1>Honolulu Traffic Incidents</h1><div id="status" aria-live="polite">Loading…</div>
+  <div class="bulk"><label>Time: <select id="hours"><option value="0">All</option><option value="8">Past 8 hours</option><option value="1">Past 1 hour</option></select></label></div>
   <div class="bulk">Show: <button type="button" data-show="true">All</button> <button type="button" data-show="false">None</button></div>
   <div id="legend"></div></div>
 <script type="module">
-import { FEED, keyOf, geocode as lookup } from './geo.js';
+import { FEED, keyOf, within, geocode as lookup } from './geo.js';
 const REFRESH_MS = 5 * 60 * 1000; // feed updates about every 5 minutes
 const COLORS = { 'MVC': '#d62728', 'MVC Veh Towed': '#8c1d1d', 'Traffic Incident': '#ff7f0e', 'Hazardous Driver': '#9467bd',
                  'Stalled/Hazard Veh': '#e7ba00', 'Traffic Control Device': '#1f77b4', 'Traffic Complaint': '#2ca02c' };
@@ -52,14 +54,24 @@ function renderLegend() {
     `<label class="key"><input type="checkbox" value="${esc(t)}"${hidden.has(t) ? '' : ' checked'}><span class="dot" style="background:${c}"></span>${esc(t)}<span class="n"></span></label>`).join('');
 }
 renderLegend();
+const $hours = document.getElementById('hours'); // time window, remembered like the type filter
+try { $hours.value = localStorage.getItem('hours') || '0'; } catch {}
+if (!$hours.value) $hours.value = '0'; // stored value no longer offered
+function renderCounts() {
+  const shown = feedRows.filter(r => within(r, +$hours.value));
+  for (const i of $legend.querySelectorAll('input'))
+    i.parentElement.querySelector('.n').textContent = shown.filter(r => r.type === i.value).length;
+}
 function applyFilter() {
   // per-type update keeps saved choices for types not in this session's legend yet
   $legend.querySelectorAll('input').forEach(i => i.checked ? hidden.delete(i.value) : hidden.add(i.value));
-  try { localStorage.setItem('hidden', JSON.stringify([...hidden])); } catch {}
+  try { localStorage.setItem('hidden', JSON.stringify([...hidden])); localStorage.setItem('hours', $hours.value); } catch {}
+  renderCounts();
   layer.clearLayers(); groups = {};
   placed.forEach(([r, g]) => addMarker(r, g));
 }
 $legend.addEventListener('change', applyFilter);
+$hours.addEventListener('change', applyFilter);
 document.querySelectorAll('.bulk button').forEach(b => b.addEventListener('click', () => {
   $legend.querySelectorAll('input').forEach(i => i.checked = b.dataset.show === 'true');
   applyFilter();
@@ -80,9 +92,10 @@ async function geocode(r) {
 const describe = r => `<b>${esc(r.type)}</b><br>${esc(r.date)} ${esc(r.time)}<br>${esc(r.address)}` +
   (r.location ? `<br>${esc(r.location)}` : '') + `<br>${esc(r.area)}`;
 let groups = {}; // "lat,lon" -> { marker, rows }: incidents at the same spot share one marker
+let feedRows = []; // every incident from the latest refresh, for the legend counts
 let placed = []; // [incident, location] pairs from the latest refresh, redrawn when the filter changes
 function addMarker(r, g) {
-  if (hidden.has(r.type)) return;
+  if (hidden.has(r.type) || !within(r, +$hours.value)) return;
   const key = g.ll.join(), grp = groups[key] ??= { rows: [] };
   grp.rows.push(r);
   grp.marker?.remove();
@@ -111,8 +124,8 @@ async function refresh() {
   const fresh = [...new Set(rows.map(r => r.type).filter(t => t && !(t in COLORS)))];
   fresh.forEach(t => COLORS[t] = EXTRA[extraUsed++ % EXTRA.length]);
   if (fresh.length) renderLegend();
-  for (const i of $legend.querySelectorAll('input'))
-    i.parentElement.querySelector('.n').textContent = rows.filter(r => r.type === i.value).length;
+  feedRows = rows;
+  renderCounts();
   layer.clearLayers(); groups = {}; placed = [];
   const stamp = new Date().toLocaleTimeString();
   let mapped = 0, missed = 0, done = 0;
